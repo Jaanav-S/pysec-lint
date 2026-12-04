@@ -23,3 +23,12 @@ REQUESTS = {"requests.get", "requests.post", "requests.put", "requests.patch", "
 XML_PARSERS = {"xml.etree.ElementTree.parse", "xml.etree.ElementTree.fromstring", "xml.dom.minidom.parse",
                "xml.dom.minidom.parseString", "xml.sax.parse", "lxml.etree.parse", "lxml.etree.fromstring"}
 SAFE_YAML_LOADERS = {"SafeLoader", "CSafeLoader", "BaseLoader"}
+
+
+@dataclass
+class Finding:
+    path: str
+    line: int
+    rule: str
+    severity: str
+    message: str
