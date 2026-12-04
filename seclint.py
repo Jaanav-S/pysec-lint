@@ -118,3 +118,9 @@ class Linter(ast.NodeVisitor):
                 and any(SECRET_NAME.search(n) for n in names)):
             self.report(node, "S108", "medium", f"possible hard-coded secret in '{names[0]}'")
         self.generic_visit(node)
+
+
+def lint_source(source, path="<string>"):
+    linter = Linter(path, source.splitlines())
+    linter.visit(ast.parse(source, filename=path))
+    return sorted(linter.findings, key=lambda f: (f.line, f.rule))
