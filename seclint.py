@@ -32,3 +32,11 @@ class Finding:
     rule: str
     severity: str
     message: str
+
+
+def keyword(call, name):
+    return next((k.value for k in call.keywords if k.arg == name), None)
+
+
+def is_true(node):
+    return isinstance(node, ast.Constant) and node.value is True
