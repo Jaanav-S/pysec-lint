@@ -124,3 +124,32 @@ def lint_source(source, path="<string>"):
     linter = Linter(path, source.splitlines())
     linter.visit(ast.parse(source, filename=path))
     return sorted(linter.findings, key=lambda f: (f.line, f.rule))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Security linter for Python")
+    parser.add_argument("paths", nargs="+")
+    parser.add_argument("--min-severity", choices=SEVERITY, default="low")
+    parser.add_argument("--json", action="store_true")
+    args = parser.parse_args(argv)
+
+    findings = []
+    for raw in args.paths:
+        p = Path(raw)
+        for file in (sorted(p.rglob("*.py")) if p.is_dir() else [p]):
+            try:
+                findings += lint_source(file.read_text(encoding="utf-8"), str(file))
+            except SyntaxError as err:
+                print(f"{file}: cannot parse: {err.msg}", file=sys.stderr)
+    findings = [f for f in findings if SEVERITY[f.severity] >= SEVERITY[args.min_severity]]
+    if args.json:
+        print(json.dumps([asdict(f) for f in findings], indent=2))
+    else:
+        for f in findings:
+            print(f"{f.path}:{f.line}: {f.rule} [{f.severity}] {f.message}")
+        print(f"{len(findings)} issue(s)")
+    return 1 if findings else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
