@@ -32,3 +32,8 @@ def test_weak_hashes():
     assert rules("import hashlib\nhashlib.new('sha1')") == ["S105"]
     assert rules("import hashlib\nhashlib.md5(b'x', usedforsecurity=False)") == []
     assert rules("import hashlib\nhashlib.sha256(b'x')") == []
+
+
+def test_tls_verification_disabled():
+    assert rules("import requests\nrequests.get(url, verify=False)") == ["S106"]
+    assert rules("import requests\nrequests.get(url)") == []
