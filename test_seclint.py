@@ -42,3 +42,8 @@ def test_tls_verification_disabled():
 def test_random_for_tokens():
     assert rules("import random\nreset_token = random.randint(0, 10**6)") == ["S107"]
     assert rules("import random\ndice = random.randint(1, 6)") == []
+
+
+def test_hardcoded_secrets():
+    assert rules('DB_PASSWORD = "hunter22"') == ["S108"]
+    assert rules('password_prompt = ""') == []
