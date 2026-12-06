@@ -25,3 +25,10 @@ def test_shell_true_through_from_import_alias():
     assert rules("from subprocess import run as r\nr(cmd, shell=True)") == ["S104"]
     assert rules("import subprocess\nsubprocess.run(['ls', '-l'])") == []
     assert rules("import os\nos.system('ls')") == ["S104"]
+
+
+def test_weak_hashes():
+    assert rules("import hashlib\nhashlib.md5(b'x')") == ["S105"]
+    assert rules("import hashlib\nhashlib.new('sha1')") == ["S105"]
+    assert rules("import hashlib\nhashlib.md5(b'x', usedforsecurity=False)") == []
+    assert rules("import hashlib\nhashlib.sha256(b'x')") == []
