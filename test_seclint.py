@@ -19,3 +19,9 @@ def test_yaml_load():
     assert rules("import yaml\nyaml.load(s)") == ["S103"]
     assert rules("import yaml\nyaml.load(s, Loader=yaml.SafeLoader)") == []
     assert rules("import yaml\nyaml.safe_load(s)") == []
+
+
+def test_shell_true_through_from_import_alias():
+    assert rules("from subprocess import run as r\nr(cmd, shell=True)") == ["S104"]
+    assert rules("import subprocess\nsubprocess.run(['ls', '-l'])") == []
+    assert rules("import os\nos.system('ls')") == ["S104"]
