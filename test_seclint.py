@@ -37,3 +37,8 @@ def test_weak_hashes():
 def test_tls_verification_disabled():
     assert rules("import requests\nrequests.get(url, verify=False)") == ["S106"]
     assert rules("import requests\nrequests.get(url)") == []
+
+
+def test_random_for_tokens():
+    assert rules("import random\nreset_token = random.randint(0, 10**6)") == ["S107"]
+    assert rules("import random\ndice = random.randint(1, 6)") == []
