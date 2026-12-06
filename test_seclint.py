@@ -47,3 +47,8 @@ def test_random_for_tokens():
 def test_hardcoded_secrets():
     assert rules('DB_PASSWORD = "hunter22"') == ["S108"]
     assert rules('password_prompt = ""') == []
+
+
+def test_mktemp_and_debug():
+    assert rules("import tempfile\ntempfile.mktemp()") == ["S109"]
+    assert rules("app.run(debug=True)") == ["S110"]
