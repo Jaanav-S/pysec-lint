@@ -13,3 +13,9 @@ def test_eval_exec():
 
 def test_pickle_with_alias():
     assert rules("import pickle as p\np.loads(data)") == ["S102"]
+
+
+def test_yaml_load():
+    assert rules("import yaml\nyaml.load(s)") == ["S103"]
+    assert rules("import yaml\nyaml.load(s, Loader=yaml.SafeLoader)") == []
+    assert rules("import yaml\nyaml.safe_load(s)") == []
