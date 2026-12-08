@@ -36,3 +36,9 @@ Add `# nosec` to a line, optionally with the ID: `# nosec S105`.
 The linter records every `import` and `from ... import` it sees, then
 expands a call's name back to its full dotted path (`r` becomes
 `subprocess.run`) before matching rules.
+
+## Tests
+
+```
+python -m pytest
+```
