@@ -19,3 +19,10 @@ flags dangerous calls, resolving import aliases so
 | S109 | `tempfile.mktemp` race condition | medium |
 | S110 | Flask/Werkzeug debug mode enabled | high |
 | S111 | Parsing XML with the standard library (XXE / billion laughs) | low |
+
+## Usage
+
+```
+python seclint.py src/
+python seclint.py app.py --min-severity medium --json
+```
