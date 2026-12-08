@@ -62,3 +62,8 @@ def test_nosec_suppression():
     assert rules("eval(x)  # nosec") == []
     assert rules("eval(x)  # nosec S105") == ["S101"]
     assert rules("eval(x)  # nosec S101") == []
+
+
+def test_findings_are_sorted_with_lines():
+    findings = lint_source("import os\n\nos.system(a)\neval(b)\n")
+    assert [(f.line, f.rule) for f in findings] == [(3, "S104"), (4, "S101")]
