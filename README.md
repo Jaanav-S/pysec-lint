@@ -26,3 +26,13 @@ flags dangerous calls, resolving import aliases so
 python seclint.py src/
 python seclint.py app.py --min-severity medium --json
 ```
+
+## Suppressing
+
+Add `# nosec` to a line, optionally with the ID: `# nosec S105`.
+
+## How alias resolution works
+
+The linter records every `import` and `from ... import` it sees, then
+expands a call's name back to its full dotted path (`r` becomes
+`subprocess.run`) before matching rules.
