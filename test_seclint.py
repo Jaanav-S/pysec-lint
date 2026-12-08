@@ -52,3 +52,13 @@ def test_hardcoded_secrets():
 def test_mktemp_and_debug():
     assert rules("import tempfile\ntempfile.mktemp()") == ["S109"]
     assert rules("app.run(debug=True)") == ["S110"]
+
+
+def test_xml_parsing():
+    assert rules("import xml.etree.ElementTree as ET\nET.fromstring(body)") == ["S111"]
+
+
+def test_nosec_suppression():
+    assert rules("eval(x)  # nosec") == []
+    assert rules("eval(x)  # nosec S105") == ["S101"]
+    assert rules("eval(x)  # nosec S101") == []
